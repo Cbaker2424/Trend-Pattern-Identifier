@@ -1,0 +1,142 @@
+{
+  "dataRoles": [
+    { "displayName": "Category Data", "name": "category", "kind": "Grouping" },
+    { "displayName": "Measure Data",  "name": "measure",  "kind": "Measure"  },
+    { "displayName": "Tooltip fields","name": "tooltips", "kind": "Grouping" }
+  ],
+
+  "objects": {
+    "display": {
+      "displayName": "Display",
+      "properties": {
+        "showTrend":    { "displayName": "Show Trend",    "type": { "bool": true } },
+        "showSummary":  { "displayName": "Show Summary",  "type": { "bool": true } },
+        "showPeriods":  { "displayName": "Show Periods",  "type": { "bool": true } },
+        "showDetails":  { "displayName": "Show Details",  "type": { "bool": true } },
+        "showOutliers": { "displayName": "Show Outliers", "type": { "bool": true } }
+      }
+    },
+
+    "timeSegments": {
+      "displayName": "Time Segments",
+      "properties": {
+        "shortWindow": { "displayName": "Short Window (periods)", "type": { "numeric": true } },
+        "midWindow":   { "displayName": "Mid Window (periods)",   "type": { "numeric": true } },
+        "longWindow":  { "displayName": "Long Window (periods)",  "type": { "numeric": true } },
+        "totalWindow": { "displayName": "Total Window (periods)", "type": { "numeric": true } }
+      }
+    },
+
+    "trendSettings": {
+      "displayName": "Trend Settings",
+      "properties": {
+        "trendLineColor": {
+          "displayName": "Trend Line Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "lineWidth":     { "displayName": "Line Thickness", "type": { "numeric": true } },
+        "trendTension":  { "displayName": "Trend Tension",  "type": { "numeric": true } },
+
+        "showTotalMarker": { "displayName": "Show Total Average", "type": { "bool": true } },
+        "totalMarkerLineColor": {
+          "displayName": "Total Average Line Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+
+        "showMidMarker": { "displayName": "Show Mid Average", "type": { "bool": true } },
+        "midMarkerLineColor": {
+          "displayName": "Mid Average Line Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+
+        "showShortMarker": { "displayName": "Show Short Average", "type": { "bool": true } },
+        "shortMarkerLineColor": {
+          "displayName": "Short Average Line Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+
+        "markerSize": { "displayName": "Data Marker Size", "type": { "numeric": true } }
+      }
+    },
+
+    "axis": {
+      "displayName": "Axis",
+      "properties": {
+        "showGrid":     { "displayName": "Gridlines",        "type": { "bool": true } },
+        "autoMinY":     { "displayName": "Auto Y-Axis Min",  "type": { "bool": true } },
+        "minY":         { "displayName": "Y-Axis Min",       "type": { "numeric": true } },
+        "autoMaxY":     { "displayName": "Auto Y-Axis Max",  "type": { "bool": true } },
+        "maxY":         { "displayName": "Y-Axis Max",       "type": { "numeric": true } },
+        "axisFontSize": { "displayName": "Axis Font Size",   "type": { "numeric": true } },
+        "labelFontSize":{ "displayName": "Label Font Size",  "type": { "numeric": true } },
+        "showXAxisTitle": { "displayName": "Show X-Axis Title", "type": { "bool": true } },
+        "showYAxisTitle": { "displayName": "Show Y-Axis Title", "type": { "bool": true } },
+        "trendAxisColor": {
+          "displayName": "Axis Color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "customTooltip": {
+          "displayName": "Use Custom Tooltip",
+          "type": { "bool": true }
+        }
+      }
+    },
+
+    "outliers": {
+      "displayName": "Outliers",
+      "properties": {
+        "showOutlierBands":   { "displayName": "Show Outlier Bands",   "type": { "bool": true } },
+        "showOutlierMarkers": { "displayName": "Show Outlier Markers", "type": { "bool": true } },
+        "stdevValue":         { "displayName": "Outlier Stdev",        "type": { "numeric": true } }
+      }
+    },
+
+    "dataLabels": {
+      "displayName": "Data Labels",
+      "properties": {
+        "showDataLabels":         { "displayName": "Show Data Labels",        "type": { "bool": true } },
+        "outliersOnly":           { "displayName": "Outliers Only",           "type": { "bool": true } },
+        "dataLabelFreq":          { "displayName": "Label Frequency",         "type": { "numeric": true } },
+        "dataLabelFont":          { "displayName": "Data Label Font Size",    "type": { "numeric": true } },
+        "dataLabelColor":         { "displayName": "Data Label Color",        "type": { "fill": { "solid": { "color": true } } } },
+        "showDataLabelBackground":{ "displayName": "Data Label Background",   "type": { "bool": true } },
+        "dataLabelBackground":    { "displayName": "Data Label Background",   "type": { "fill": { "solid": { "color": true } } } }
+      }
+    },
+
+    "tableSettings": {
+      "displayName": "Table Settings",
+      "properties": {
+        "summaryFontSize": { "displayName": "Summary Font Size", "type": { "numeric": true } },
+        "summaryFontColor":{ "displayName": "Summary Font Color","type": { "fill": { "solid": { "color": true } } } },
+        "periodFontSize":  { "displayName": "Periods Font Size", "type": { "numeric": true } },
+        "periodFontColor": { "displayName": "Period Font Color", "type": { "fill": { "solid": { "color": true } } } },
+        "tableFontSize":   { "displayName": "Table Font Size",   "type": { "numeric": true } }
+      }
+    }
+  },
+
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": {
+          "for": { "in": "category" },
+          "dataReductionAlgorithm": { "top": {} }
+        },
+        "values": {
+          "select": [ { "bind": { "to": "measure" } } ]
+        }
+      }
+    }
+  ],
+
+  "tooltips": {
+    "supportedTypes": { "default": true, "canvas": true },
+    "roles": ["tooltips"]
+  },
+
+  "supportsMultiVisualSelection": true,
+  "suppressDefaultTitle": true,
+
+  "privileges": []
+}
